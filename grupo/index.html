@@ -150,7 +150,7 @@ footer .mono b { color: var(--paper); }
       <div class="card">
         <p><b>Só eu escrevo no grupo.</b> Você lê quando quiser.</p>
         <p><b>Uma nota por semana.</b> Curta, prática, sobre marca, preço e experiência.</p>
-        <p><b>Eu te chamo no privado uma vez</b>, pelo <span class="js-phone">(11) 91448-5513</span>, pra entender a sua marca. Se não for o momento, é só dizer.</p>
+        <p><b>Eu te chamo no privado uma vez</b>, pra entender a sua marca. Se não for o momento, é só dizer.</p>
       </div>
     </div>
   </section>
@@ -186,7 +186,7 @@ footer .mono b { color: var(--paper); }
       <div class="notice">
         <p class="mono label">Aviso de segurança</p>
         <h2>Só eu te chamo no privado.</h2>
-        <p>E só deste número: <b class="js-phone">(11) 91448-5513</b>. Se outro número falar em meu nome, bloqueie.</p>
+        <p>Eu me apresento e cito o que você respondeu aqui. Se alguém falar em meu nome sem isso, bloqueie.</p>
       </div>
     </div>
   </section>
@@ -257,7 +257,7 @@ footer .mono b { color: var(--paper); }
           <fieldset class="step" data-step="5" hidden>
             <legend>Em qual WhatsApp eu te chamo?</legend>
             <div class="field"><label class="mono" for="whatsapp">WhatsApp com DDD</label><input type="tel" id="whatsapp" name="whatsapp" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 90000-0000" maxlength="16"></div>
-            <label class="check"><input type="checkbox" id="consentimento" name="consentimento" value="sim"><span>Aceito que o Matheus me chame no WhatsApp, pelo <span class="js-phone">(11) 91448-5513</span>, pra falar sobre a minha marca.</span></label>
+            <label class="check"><input type="checkbox" id="consentimento" name="consentimento" value="sim"><span>Aceito que o Matheus me chame no WhatsApp pra falar sobre a minha marca.</span></label>
           </fieldset>
 
           <p class="erro" id="erro" role="alert"></p>
@@ -302,8 +302,6 @@ footer .mono b { color: var(--paper); }
   var quiz = document.getElementById('quiz');
   var current = 0;
   var sending = false;
-
-  Array.prototype.forEach.call(document.querySelectorAll('.js-phone'), function (el) { el.textContent = CONFIG.phoneShown; });
 
   // Pixel da Meta, só se houver ID.
   if (CONFIG.metaPixelId) {
@@ -418,16 +416,20 @@ footer .mono b { color: var(--paper); }
       label.textContent = 'Tudo certo';
       title.textContent = 'Você está dentro, ' + first + '.';
       if (CONFIG.groupLink) {
-        text.textContent = 'O WhatsApp vai abrir com o convite do grupo. Se não abrir, toque no botão. Lá dentro, leia a mensagem fixada. Eu te chamo no privado pelo ' + CONFIG.phoneShown + '.';
+        text.textContent = 'O WhatsApp vai abrir com o convite do grupo. Se não abrir, toque no botão. Lá dentro, leia a mensagem fixada. Eu te chamo no privado.';
         btn.textContent = 'Abrir o grupo';
         btn.href = CONFIG.groupLink;
         setTimeout(function () { try { window.location.href = CONFIG.groupLink; } catch (e) {} }, 900);
-      } else {
+      } else if (CONFIG.whatsapp) {
         text.textContent = 'Me manda um oi no WhatsApp que eu te coloco no grupo.';
         btn.textContent = 'Chamar no WhatsApp';
         btn.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Matheus, respondi o formulário do grupo. Aqui é ' + first + '.');
+      } else {
+        text.textContent = 'Eu te chamo no WhatsApp e te coloco no grupo. Enquanto isso, as notas abertas estão no Instagram.';
+        btn.textContent = 'Ver as notas no Instagram';
+        btn.href = CONFIG.instagram;
       }
-      small.textContent = 'Só eu te chamo, e só desse número.';
+      small.textContent = 'Só eu te chamo, e eu cito o que você respondeu aqui.';
       track('Lead');
     } else {
       label.textContent = 'Obrigado pelas respostas';
