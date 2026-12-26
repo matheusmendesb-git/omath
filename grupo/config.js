@@ -4,7 +4,7 @@
 var CONFIG = {
   // Link de convite do grupo (WhatsApp > grupo > Convidar via link). Ex.: "https://chat.whatsapp.com/AbCdEf..."
   // Vazio: quem passa no filtro vê um botão para te chamar no WhatsApp, e você coloca a pessoa no grupo à mão.
-  groupLink: "",
+  groupLink: "https://chat.whatsapp.com/Cqc8Xcfq7T4Fz4HFj8oZu9",
   // Número que administra o grupo e chama no privado. Só dígitos, com 55 na frente.
   whatsapp: "5511914485513",
   phoneShown: "(11) 91448-5513",
