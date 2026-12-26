@@ -102,10 +102,10 @@ textarea { min-height: 120px; resize: vertical; }
 .result .btn { margin-top: 28px; }
 .result .small { font-size: 16px; color: var(--grey-dark); }
 
-footer { background: var(--ink); color: var(--grey-dark); border-top: 1px solid #2b2b2b; padding: 28px 0 40px; }
-footer p { font-size: 14px; line-height: 1.45; }
-footer p + p { margin-top: 10px; }
-footer .mono b { color: var(--paper); }
+footer { background: var(--ink); color: var(--grey-dark); padding: 4px 0 28px; }
+footer summary { display: inline-block; padding: 10px 0; font-size: 13px; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
+footer summary::-webkit-details-marker { display: none; }
+footer details p { margin-top: 6px; max-width: 640px; font-size: 14px; line-height: 1.45; }
 
 @media (min-width: 700px) {
   .hero .wrap { padding-top: 470px; }
@@ -282,9 +282,10 @@ footer .mono b { color: var(--paper); }
 
 <footer>
   <div class="wrap">
-    <p class="mono"><b>Matheus Mendes</b> · Código de Marca</p>
-    <p>Seu nome, seu WhatsApp e suas respostas servem só pra eu entender a sua marca e te chamar no WhatsApp. Não repasso a ninguém. Pra apagar, é só me pedir por lá. A página usa o pixel da Meta pra medir os anúncios.</p>
-    <p>Este site não é afiliado ao WhatsApp nem à Meta.</p>
+    <details>
+      <summary>Privacidade</summary>
+      <p>Seu nome, seu WhatsApp e suas respostas servem só pra eu entender a sua marca e te chamar no WhatsApp. Não repasso a ninguém. Pra apagar, é só me pedir por lá. A página usa o pixel da Meta pra medir os anúncios. Este site não é afiliado ao WhatsApp nem à Meta.</p>
+    </details>
   </div>
 </footer>
 
