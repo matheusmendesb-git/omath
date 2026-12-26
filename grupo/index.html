@@ -1,0 +1,466 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Código de Marca · Grupo fechado</title>
+<meta name="description" content="Grupo fechado de WhatsApp do Matheus Mendes: por dentro de como se constrói o código de uma marca.">
+<meta property="og:title" content="Código de Marca · Grupo fechado">
+<meta property="og:description" content="Marca com código não disputa preço. Por dentro de como se constrói o código de uma marca.">
+<meta name="theme-color" content="#0a0a0a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0a0a; --paper: #ffffff; --grey: #6b6b6b; --grey-dark: #a3a3a3; --soft: #3d3d3d; --line: #d9d9d9;
+  --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.45; }
+h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; }
+ul, ol { list-style: none; }
+fieldset { border: 0; min-width: 0; }
+b, strong { font-weight: 700; }
+a { color: inherit; }
+.wrap { max-width: 640px; margin: 0 auto; padding: 0 24px; }
+.mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+
+.topbar { background: var(--ink); color: var(--grey-dark); text-align: center; padding: 12px 16px; border-bottom: 1px solid #2b2b2b; }
+
+.hero { background: var(--ink); color: var(--paper); }
+.hero .wrap { position: relative; padding-top: 330px; padding-bottom: 44px; overflow: hidden; }
+.hero img { position: absolute; top: 0; left: 0; width: 100%; height: 440px; object-fit: cover; object-position: 50% 10%; }
+.hero .shade { position: absolute; top: 0; left: 0; width: 100%; height: 442px; background: linear-gradient(180deg, rgba(10,10,10,0.3) 0, rgba(10,10,10,0) 80px, rgba(10,10,10,0) 230px, rgba(10,10,10,0.85) 350px, #0a0a0a 440px); }
+.hero .inner { position: relative; }
+.hero h1 { margin-top: 14px; font-size: clamp(44px, 12vw, 64px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 400; text-wrap: balance; }
+.hero .lead { margin-top: 20px; font-size: 20px; line-height: 1.35; color: #e5e5e5; max-width: 30em; }
+.nots { margin-top: 26px; border-bottom: 1px solid rgba(255,255,255,0.3); }
+.nots li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.3); font-size: 19px; }
+.nots svg { flex: none; }
+.who { margin-top: 20px; color: var(--grey-dark); }
+.who b { color: var(--paper); }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 0 30px; border: 3px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 700 18px/1 var(--sans); text-decoration: none; cursor: pointer; }
+.btn.solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
+.btn.wide { width: 100%; }
+.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .choice input:focus-visible + span { outline: 3px solid #7aa7ff; outline-offset: 3px; }
+.hero .btn { margin-top: 30px; }
+
+section { padding: 60px 0; border-top: 3px solid var(--ink); }
+section h2 { margin-top: 12px; font-size: 36px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+.label { color: var(--grey); }
+.card { margin-top: 26px; border: 3px solid var(--ink); border-radius: 18px; padding: 26px 24px; display: flex; flex-direction: column; gap: 16px; }
+.card p { font-size: 19px; }
+.rows { margin-top: 26px; border-bottom: 3px solid var(--ink); }
+.rows li { display: flex; gap: 18px; padding: 20px 0; border-top: 3px solid var(--ink); }
+.rows .n { flex: none; width: 28px; font-family: var(--mono); font-size: 14px; color: var(--grey); padding-top: 5px; }
+.rows .n.x { font-size: 18px; font-weight: 700; color: var(--ink); padding-top: 2px; }
+.rows h3 { font-size: 21px; line-height: 1.2; font-weight: 700; }
+.rows p { margin-top: 6px; color: var(--soft); }
+.quote { margin-top: 32px; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; }
+
+.dark { background: var(--ink); color: var(--paper); border-top: 0; }
+.dark .label { color: var(--grey-dark); }
+.notice { border: 3px solid var(--paper); border-radius: 18px; padding: 26px 24px; }
+.notice h2 { font-size: 28px; }
+.notice p { margin-top: 12px; color: #e5e5e5; }
+
+#entrar { padding-top: 12px; padding-bottom: 72px; }
+#entrar h2 { font-size: 40px; }
+.sub { margin-top: 10px; color: var(--grey-dark); }
+.progress { margin-top: 34px; display: flex; align-items: center; gap: 16px; color: var(--grey-dark); }
+.bar { flex: 1; height: 3px; background: #3d3d3d; }
+.bar i { display: block; height: 100%; width: 20%; background: var(--paper); transition: width 0.25s ease; }
+.step { margin-top: 26px; }
+.step legend, .step .q { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+.field { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
+.field label { color: var(--grey-dark); }
+input[type=text], input[type=tel], select, textarea { width: 100%; min-height: 58px; padding: 14px 16px; border: 2px solid var(--paper); border-radius: 12px; background: var(--paper); color: var(--ink); font: 400 18px/1.3 var(--sans); }
+textarea { min-height: 120px; resize: vertical; }
+.choices { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+.choice { position: relative; display: block; cursor: pointer; }
+.choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.choice span { display: flex; align-items: center; min-height: 60px; padding: 14px 18px; border: 2px solid rgba(255,255,255,0.45); border-radius: 12px; font-size: 18px; line-height: 1.25; }
+.choice input:checked + span { background: var(--paper); color: var(--ink); border-color: var(--paper); font-weight: 700; }
+.check { margin-top: 22px; display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.35; color: #e5e5e5; cursor: pointer; }
+.check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #ffffff; }
+.erro { margin-top: 14px; min-height: 22px; color: #ffb4a8; font-size: 16px; }
+.nav { margin-top: 10px; display: flex; gap: 12px; }
+.nav .back { flex: none; border-color: rgba(255,255,255,0.45); font-weight: 400; }
+.nav .next { flex: 1; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.result h2 { font-size: 40px; }
+.result p { margin-top: 16px; font-size: 20px; line-height: 1.35; color: #e5e5e5; }
+.result .btn { margin-top: 28px; }
+.result .small { font-size: 16px; color: var(--grey-dark); }
+
+footer { background: var(--ink); color: var(--grey-dark); border-top: 1px solid #2b2b2b; padding: 28px 0 40px; }
+footer p { font-size: 14px; line-height: 1.45; }
+footer p + p { margin-top: 10px; }
+footer .mono b { color: var(--paper); }
+
+@media (min-width: 700px) {
+  .hero .wrap { padding-top: 470px; }
+  .hero img { height: 600px; }
+  .hero .shade { height: 602px; background: linear-gradient(180deg, rgba(10,10,10,0.3) 0, rgba(10,10,10,0) 100px, rgba(10,10,10,0) 340px, rgba(10,10,10,0.85) 490px, #0a0a0a 600px); }
+  section h2 { font-size: 42px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .bar i { transition: none; }
+}
+</style>
+</head>
+<body>
+
+<p class="topbar mono">Pra quem tem marca boa e ainda disputa preço</p>
+
+<header class="hero">
+  <div class="wrap">
+    <img src="matheus.jpg" alt="Matheus Mendes de braços cruzados, de óculos e camiseta preta" width="880" height="1100">
+    <div class="shade"></div>
+    <div class="inner">
+      <p class="mono">Grupo fechado · Código de Marca</p>
+      <h1>Marca com código <b>não disputa preço.</b></h1>
+      <p class="lead">Num grupo fechado de WhatsApp, eu mostro por dentro como se constrói o código de uma marca: o que ela defende, como fala, como aparece e como atende.</p>
+      <ul class="nots">
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>Sem trocar de logo.</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>Sem refazer o site.</li>
+        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>Sem projeto de seis meses.</li>
+      </ul>
+      <p class="who mono"><b>Matheus Mendes</b> · diretor de marca · 10 anos · +20 projetos de branding</p>
+      <a class="btn solid wide" href="#entrar">Quero entrar</a>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="wrap">
+      <p class="mono label">Leia antes de entrar</p>
+      <h2>Como funciona</h2>
+      <div class="card">
+        <p><b>Só eu escrevo no grupo.</b> Você lê quando quiser.</p>
+        <p><b>Uma nota por semana.</b> Curta, prática, sobre marca, preço e experiência.</p>
+        <p><b>Eu te chamo no privado uma vez</b>, pelo <span class="js-phone">(11) 91448-5513</span>, pra entender a sua marca. Se não for o momento, é só dizer.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="mono label">Antes de entrar</p>
+      <h2>O que isso não é</h2>
+      <ul class="rows">
+        <li><span class="n x" aria-hidden="true">✕</span><div><h3>Não é grupo de networking.</h3><p>Ninguém vende nada pra ninguém ali dentro.</p></div></li>
+        <li><span class="n x" aria-hidden="true">✕</span><div><h3>Não é curso.</h3><p>Eu não ensino design. Mostro decisão de marca.</p></div></li>
+        <li><span class="n x" aria-hidden="true">✕</span><div><h3>Não é lista de promoção.</h3><p>Sem contagem regressiva e sem últimas vagas inventadas.</p></div></li>
+      </ul>
+      <p class="quote">Quem é igual é comparado. <b>Quem tem código é escolhido.</b></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <p class="mono label">Lá dentro</p>
+      <h2>O que você vai ver</h2>
+      <ol class="rows">
+        <li><span class="n">01</span><div><h3>Testes pra fazer na hora.</h3><p>O teste sem logo e outros, pra aplicar na sua marca em dez segundos.</p></div></li>
+        <li><span class="n">02</span><div><h3>Um Código construído do zero.</h3><p>Uma marca fictícia, semana a semana: estratégia, fala, visual e experiência.</p></div></li>
+        <li><span class="n">03</span><div><h3>Notas de 2027.</h3><p>Preço, margem e desconto num ano apertado, e o que a marca tem a ver com isso.</p></div></li>
+        <li><span class="n">04</span><div><h3>Vaga aberta, o grupo sabe primeiro.</h3><p>Eu construo 5 Códigos por mês. Quando abre vaga, aviso lá.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="dark">
+    <div class="wrap">
+      <div class="notice">
+        <p class="mono label">Aviso de segurança</p>
+        <h2>Só eu te chamo no privado.</h2>
+        <p>E só deste número: <b class="js-phone">(11) 91448-5513</b>. Se outro número falar em meu nome, bloqueie.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="dark" id="entrar">
+    <div class="wrap">
+      <div id="quiz">
+        <h2>Cinco passos e você está dentro.</h2>
+        <p class="sub">Menos de dois minutos.</p>
+        <div class="progress">
+          <span class="mono" id="count">1 de 5</span>
+          <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+        </div>
+
+        <form id="form" novalidate>
+          <p class="hp"><label>Não preencha: <input type="text" name="empresa" tabindex="-1" autocomplete="off"></label></p>
+
+          <fieldset class="step" data-step="0">
+            <legend>Quem é você?</legend>
+            <div class="field"><label class="mono" for="nome">Primeiro nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" maxlength="40"></div>
+            <div class="field"><label class="mono" for="whatsapp">WhatsApp com DDD</label><input type="tel" id="whatsapp" name="whatsapp" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 90000-0000" maxlength="16"></div>
+          </fieldset>
+
+          <fieldset class="step" data-step="1" hidden>
+            <legend>Qual é a marca?</legend>
+            <div class="field"><label class="mono" for="vende">O que ela vende?</label><input type="text" id="vende" name="vende" maxlength="120" placeholder="Em uma frase"></div>
+            <div class="field"><label class="mono" for="segmento">Segmento</label>
+              <select id="segmento" name="segmento">
+                <option value="">Escolha</option>
+                <option>Alimentos e bebidas</option>
+                <option>Moda e acessórios</option>
+                <option>Beleza e bem-estar</option>
+                <option>Saúde e clínicas</option>
+                <option>Casa e decoração</option>
+                <option>Serviços e consultoria</option>
+                <option>Educação</option>
+                <option>Tecnologia</option>
+                <option>Suplementos e nutrição esportiva</option>
+                <option>Outro</option>
+              </select>
+            </div>
+            <div class="field"><label class="mono" for="link">Instagram ou site da marca</label><input type="text" id="link" name="link" maxlength="120" placeholder="@suamarca ou endereço do site" autocapitalize="none" autocorrect="off"></div>
+          </fieldset>
+
+          <fieldset class="step" data-step="2" hidden>
+            <legend>O que mais te incomoda hoje?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="incomodo" value="Parecer igual aos concorrentes"><span>Parecer igual aos concorrentes</span></label>
+              <label class="choice"><input type="radio" name="incomodo" value="O cliente comparar por preço"><span>O cliente comparar por preço</span></label>
+              <label class="choice"><input type="radio" name="incomodo" value="O visual não acompanhar a qualidade"><span>O visual não acompanhar a qualidade</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3" hidden>
+            <legend>Qual o faturamento médio mensal da marca?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="faturamento" value="Ainda não vende"><span>Ainda não vende</span></label>
+              <label class="choice"><input type="radio" name="faturamento" value="Até R$ 20 mil"><span>Até R$ 20 mil</span></label>
+              <label class="choice"><input type="radio" name="faturamento" value="De R$ 20 mil a R$ 100 mil"><span>De R$ 20 mil a R$ 100 mil</span></label>
+              <label class="choice"><input type="radio" name="faturamento" value="Acima de R$ 100 mil"><span>Acima de R$ 100 mil</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="4" hidden>
+            <legend>Se a marca continuar como está, o que acontece em 2027?</legend>
+            <div class="field"><label class="mono" for="futuro">Sua resposta</label><textarea id="futuro" name="futuro" maxlength="400" placeholder="Pode ser uma linha"></textarea></div>
+            <label class="check"><input type="checkbox" id="consentimento" name="consentimento" value="sim"><span>Aceito que o Matheus me chame no WhatsApp, pelo <span class="js-phone">(11) 91448-5513</span>, pra falar sobre a minha marca.</span></label>
+          </fieldset>
+
+          <p class="erro" id="erro" role="alert"></p>
+          <div class="nav">
+            <button type="button" class="btn back" id="back" hidden>Voltar</button>
+            <button type="submit" class="btn solid next" id="next">Continuar</button>
+          </div>
+        </form>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <p class="mono label" id="r-label"></p>
+        <h2 id="r-title" tabindex="-1"></h2>
+        <p id="r-text"></p>
+        <a class="btn solid wide" id="r-btn" href="#" rel="noopener"></a>
+        <p class="small" id="r-small"></p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="mono"><b>Matheus Mendes</b> · Código de Marca</p>
+    <p>Seu nome, seu WhatsApp e suas respostas servem só pra eu entender a sua marca e te chamar no WhatsApp. Não repasso a ninguém. Pra apagar, é só me pedir por lá.</p>
+    <p>Este site não é afiliado ao WhatsApp nem à Meta.</p>
+  </div>
+</footer>
+
+<script src="config.js"></script>
+<script>
+(function () {
+  var form = document.getElementById('form');
+  var steps = Array.prototype.slice.call(form.querySelectorAll('.step'));
+  var back = document.getElementById('back');
+  var next = document.getElementById('next');
+  var erro = document.getElementById('erro');
+  var count = document.getElementById('count');
+  var fill = document.getElementById('fill');
+  var current = 0;
+  var sending = false;
+
+  Array.prototype.forEach.call(document.querySelectorAll('.js-phone'), function (el) { el.textContent = CONFIG.phoneShown; });
+
+  // Pixel da Meta, só se houver ID.
+  if (CONFIG.metaPixelId) {
+    !function (f, b, e, v, n, t, s) { if (f.fbq) return; n = f.fbq = function () { n.callMethod ? n.callMethod.apply(n, arguments) : n.queue.push(arguments); };
+      if (!f._fbq) f._fbq = n; n.push = n; n.loaded = !0; n.version = '2.0'; n.queue = []; t = b.createElement(e); t.async = !0; t.src = v;
+      s = b.getElementsByTagName(e)[0]; s.parentNode.insertBefore(t, s); }(window, document, 'script', 'https://connect.facebook.net/en_US/fbevents.js');
+    window.fbq('init', CONFIG.metaPixelId);
+    window.fbq('track', 'PageView');
+  }
+  function track(name, custom) {
+    try { if (window.fbq) window.fbq(custom ? 'trackCustom' : 'track', name); } catch (e) {}
+  }
+
+  // De qual anúncio a pessoa veio (?o=... ou utm_...). Nada além disso é guardado do endereço.
+  function origem() {
+    try {
+      var p = new URLSearchParams(window.location.search), out = [];
+      ['o', 'utm_source', 'utm_campaign', 'utm_content'].forEach(function (k) { if (p.get(k)) out.push(k + '=' + p.get(k).slice(0, 60)); });
+      return out.join(' ');
+    } catch (e) { return ''; }
+  }
+
+  var tel = document.getElementById('whatsapp');
+  tel.addEventListener('input', function () {
+    var d = tel.value.replace(/\D/g, '').slice(0, 11), out = d;
+    if (d.length > 2) out = '(' + d.slice(0, 2) + ') ' + d.slice(2);
+    if (d.length > 6) out = '(' + d.slice(0, 2) + ') ' + d.slice(2, d.length - 4) + '-' + d.slice(d.length - 4);
+    tel.value = out;
+  });
+
+  function val(name) {
+    var el = form.elements[name];
+    if (!el) return '';
+    if (el.type === 'checkbox') return el.checked ? 'sim' : '';
+    return String(el.value || '').trim();
+  }
+
+  function check(i) {
+    if (i === 0) {
+      if (val('nome').length < 2) return ['Me diz o seu primeiro nome.', 'nome'];
+      var d = val('whatsapp').replace(/\D/g, '');
+      if (d.length < 10 || d.length > 11) return ['Confere o WhatsApp: DDD e número.', 'whatsapp'];
+    }
+    if (i === 1) {
+      if (val('vende').length < 3) return ['Conta em uma frase o que a marca vende.', 'vende'];
+      if (!val('segmento')) return ['Escolhe o segmento.', 'segmento'];
+      if (val('link').length < 3) return ['Manda o Instagram ou o site da marca.', 'link'];
+    }
+    if (i === 2 && !val('incomodo')) return ['Escolhe uma das três.', null];
+    if (i === 3 && !val('faturamento')) return ['Escolhe uma faixa.', null];
+    if (i === 4) {
+      if (val('futuro').length < 3) return ['Responde em uma linha. Vale o que vier.', 'futuro'];
+      if (!val('consentimento')) return ['Marca a caixa pra eu poder te chamar.', 'consentimento'];
+    }
+    return null;
+  }
+
+  function show(i, focus) {
+    current = i;
+    steps.forEach(function (s, n) { s.hidden = n !== i; });
+    back.hidden = i === 0;
+    next.textContent = i === steps.length - 1 ? 'Entrar' : 'Continuar';
+    count.textContent = (i + 1) + ' de ' + steps.length;
+    fill.style.width = ((i + 1) / steps.length * 100) + '%';
+    erro.textContent = '';
+    if (focus) {
+      var first = steps[i].querySelector('input:not([type=radio]), select, textarea') || steps[i].querySelector('input');
+      if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
+    }
+  }
+
+  function verdict(d) {
+    if (d.segmento === 'Suplementos e nutrição esportiva') return 'suplementacao';
+    if (d.faturamento === 'Ainda não vende' || d.faturamento === 'Até R$ 20 mil') return 'corte';
+    return 'dentro';
+  }
+
+  function quiet(req) { return req.then(function (r) { return r && r.ok; }, function () { return false; }); }
+
+  function send(data) {
+    var jobs = [];
+    try {
+      if (CONFIG.supabaseUrl && CONFIG.supabaseKey) {
+        var row = Object.assign({}, data, { consentimento: data.consentimento === 'sim' });
+        jobs.push(quiet(fetch(CONFIG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + CONFIG.supabaseTable, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', 'apikey': CONFIG.supabaseKey, 'Authorization': 'Bearer ' + CONFIG.supabaseKey, 'Prefer': 'return=minimal' },
+          body: JSON.stringify(row)
+        })));
+      }
+      if (CONFIG.endpoint) {
+        jobs.push(quiet(fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })));
+      }
+    } catch (e) {}
+    // A pessoa não fica esperando: segue em até três segundos, tenha o envio terminado ou não.
+    return Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 3000); })]);
+  }
+
+  function finish(data, result) {
+    var first = data.nome.split(' ')[0];
+    var label = document.getElementById('r-label'), title = document.getElementById('r-title');
+    var text = document.getElementById('r-text'), btn = document.getElementById('r-btn'), small = document.getElementById('r-small');
+    if (result === 'dentro') {
+      label.textContent = 'Tudo certo';
+      title.textContent = 'Você está dentro, ' + first + '.';
+      if (CONFIG.groupLink) {
+        text.textContent = 'Entre no grupo e leia a mensagem fixada. Eu te chamo no privado pelo ' + CONFIG.phoneShown + '.';
+        btn.textContent = 'Entrar no grupo';
+        btn.href = CONFIG.groupLink;
+      } else {
+        text.textContent = 'Me manda um oi no WhatsApp que eu te coloco no grupo.';
+        btn.textContent = 'Chamar no WhatsApp';
+        btn.href = 'https://wa.me/' + CONFIG.whatsapp + '?text=' + encodeURIComponent('Matheus, respondi o formulário do grupo. Aqui é ' + first + '.');
+      }
+      small.textContent = 'Só eu te chamo, e só desse número.';
+      track('Lead');
+    } else {
+      label.textContent = 'Obrigado pelas respostas';
+      title.textContent = result === 'suplementacao' ? first + ', hoje eu não atendo marcas de suplementação.' : first + ', ainda não é o momento.';
+      text.textContent = result === 'suplementacao'
+        ? 'Obrigado por ter vindo até aqui. As notas abertas continuam no Instagram.'
+        : 'Pelo que você me contou, o Código de Marca ainda não é o melhor investimento agora. Ele rende mais quando a marca já tem venda constante. Enquanto isso, as notas abertas ficam no Instagram.';
+      btn.textContent = 'Ver as notas no Instagram';
+      btn.href = CONFIG.instagram;
+      small.textContent = '';
+      track('ForaDoFiltro', true);
+    }
+    btn.target = '_blank';
+    document.getElementById('quiz').hidden = true;
+    var box = document.getElementById('result');
+    box.hidden = false;
+    try { title.focus({ preventScroll: true }); } catch (e) {}
+    box.scrollIntoView({ block: 'start' });
+  }
+
+  back.addEventListener('click', function () { if (current > 0 && !sending) show(current - 1, true); });
+
+  form.addEventListener('submit', function (ev) {
+    ev.preventDefault();
+    if (sending) return;
+    var problem = check(current);
+    if (problem) {
+      erro.textContent = problem[0];
+      if (problem[1] && form.elements[problem[1]]) form.elements[problem[1]].focus();
+      return;
+    }
+    if (current < steps.length - 1) { show(current + 1, true); return; }
+
+    var data = {};
+    ['nome', 'whatsapp', 'vende', 'segmento', 'link', 'incomodo', 'faturamento', 'futuro', 'consentimento'].forEach(function (k) { data[k] = val(k); });
+    var result = verdict(data);
+    data.resultado = result;
+    data.origem = origem();
+    // Campo-armadilha preenchido é robô: nada é enviado e o link do grupo não aparece.
+    if (val('empresa')) { finish(data, 'corte'); return; }
+    sending = true;
+    next.disabled = true;
+    next.textContent = 'Enviando';
+    send(data).then(function () { finish(data, result); }, function () { finish(data, result); });
+  });
+
+  // Ao escolher uma opção, a mensagem de erro some.
+  Array.prototype.forEach.call(form.querySelectorAll('input[type=radio]'), function (r) {
+    r.addEventListener('change', function () { erro.textContent = ''; });
+  });
+
+  show(0, false);
+})();
+</script>
+</body>
+</html>
