@@ -86,6 +86,10 @@ textarea { min-height: 120px; resize: vertical; }
 .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .choice span { display: flex; align-items: center; min-height: 60px; padding: 14px 18px; border: 2px solid rgba(255,255,255,0.45); border-radius: 12px; font-size: 18px; line-height: 1.25; }
 .choice input:checked + span { background: var(--paper); color: var(--ink); border-color: var(--paper); font-weight: 700; }
+.choices.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.choices.grid .choice { display: flex; }
+.choices.grid .choice span { flex: 1; min-height: 58px; padding: 10px 14px; font-size: 16px; line-height: 1.2; }
+.note { margin-top: 14px; text-align: center; color: var(--grey-dark); font-size: 15px; }
 .check { margin-top: 22px; display: flex; gap: 14px; align-items: flex-start; font-size: 16px; line-height: 1.35; color: #e5e5e5; cursor: pointer; }
 .check input { flex: none; width: 24px; height: 24px; margin: 0; accent-color: #ffffff; }
 .erro { margin-top: 14px; min-height: 22px; color: #ffb4a8; font-size: 16px; }
@@ -190,44 +194,33 @@ footer .mono b { color: var(--paper); }
   <section class="dark" id="entrar">
     <div class="wrap">
       <div id="quiz">
-        <h2>Cinco passos e você está dentro.</h2>
-        <p class="sub">Menos de dois minutos.</p>
+        <h2>Antes de entrar, quatro perguntas.</h2>
+        <p class="sub">É só tocar. Leva um minuto.</p>
         <div class="progress">
-          <span class="mono" id="count">1 de 5</span>
+          <span class="mono" id="count">1 de 6</span>
           <div class="bar" aria-hidden="true"><i id="fill"></i></div>
         </div>
 
         <form id="form" novalidate>
           <p class="hp"><label>Não preencha: <input type="text" name="empresa" tabindex="-1" autocomplete="off"></label></p>
 
-          <fieldset class="step" data-step="0">
-            <legend>Quem é você?</legend>
-            <div class="field"><label class="mono" for="nome">Primeiro nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" maxlength="40"></div>
-            <div class="field"><label class="mono" for="whatsapp">WhatsApp com DDD</label><input type="tel" id="whatsapp" name="whatsapp" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 90000-0000" maxlength="16"></div>
-          </fieldset>
-
-          <fieldset class="step" data-step="1" hidden>
-            <legend>Qual é a marca?</legend>
-            <div class="field"><label class="mono" for="vende">O que ela vende?</label><input type="text" id="vende" name="vende" maxlength="120" placeholder="Em uma frase"></div>
-            <div class="field"><label class="mono" for="segmento">Segmento</label>
-              <select id="segmento" name="segmento">
-                <option value="">Escolha</option>
-                <option>Alimentos e bebidas</option>
-                <option>Moda e acessórios</option>
-                <option>Beleza e bem-estar</option>
-                <option>Saúde e clínicas</option>
-                <option>Casa e decoração</option>
-                <option>Serviços e consultoria</option>
-                <option>Educação</option>
-                <option>Tecnologia</option>
-                <option>Suplementos e nutrição esportiva</option>
-                <option>Outro</option>
-              </select>
+          <fieldset class="step" data-step="0" data-choice="segmento">
+            <legend>Sua marca é de quê?</legend>
+            <div class="choices grid">
+              <label class="choice"><input type="radio" name="segmento" value="Alimentos e bebidas"><span>Alimentos e bebidas</span></label>
+              <label class="choice"><input type="radio" name="segmento" value="Moda e acessórios"><span>Moda e acessórios</span></label>
+              <label class="choice"><input type="radio" name="segmento" value="Beleza e bem-estar"><span>Beleza e bem-estar</span></label>
+              <label class="choice"><input type="radio" name="segmento" value="Saúde e clínicas"><span>Saúde e clínicas</span></label>
+              <label class="choice"><input type="radio" name="segmento" value="Casa e decoração"><span>Casa e decoração</span></label>
+              <label class="choice"><input type="radio" name="segmento" value="Serviços e consultoria"><span>Serviços e consultoria</span></label>
+              <label class="choice"><input type="radio" name="segmento" value="Educação"><span>Educação</span></label>
+              <label class="choice"><input type="radio" name="segmento" value="Tecnologia"><span>Tecnologia</span></label>
+              <label class="choice"><input type="radio" name="segmento" value="Suplementos e nutrição esportiva"><span>Suplementos</span></label>
+              <label class="choice"><input type="radio" name="segmento" value="Outro"><span>Outro</span></label>
             </div>
-            <div class="field"><label class="mono" for="link">Instagram ou site da marca</label><input type="text" id="link" name="link" maxlength="120" placeholder="@suamarca ou endereço do site" autocapitalize="none" autocorrect="off"></div>
           </fieldset>
 
-          <fieldset class="step" data-step="2" hidden>
+          <fieldset class="step" data-step="1" data-choice="incomodo" hidden>
             <legend>O que mais te incomoda hoje?</legend>
             <div class="choices">
               <label class="choice"><input type="radio" name="incomodo" value="Parecer igual aos concorrentes"><span>Parecer igual aos concorrentes</span></label>
@@ -236,7 +229,16 @@ footer .mono b { color: var(--paper); }
             </div>
           </fieldset>
 
-          <fieldset class="step" data-step="3" hidden>
+          <fieldset class="step" data-step="2" data-choice="desconto" hidden>
+            <legend>Quando pedem desconto, você…</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="desconto" value="Dou, pra não perder a venda"><span>Dou, pra não perder a venda</span></label>
+              <label class="choice"><input type="radio" name="desconto" value="Seguro o preço e às vezes perco"><span>Seguro o preço e às vezes perco</span></label>
+              <label class="choice"><input type="radio" name="desconto" value="Quase ninguém pede"><span>Quase ninguém pede</span></label>
+            </div>
+          </fieldset>
+
+          <fieldset class="step" data-step="3" data-choice="faturamento" hidden>
             <legend>Qual o faturamento médio mensal da marca?</legend>
             <div class="choices">
               <label class="choice"><input type="radio" name="faturamento" value="Ainda não vende"><span>Ainda não vende</span></label>
@@ -247,8 +249,14 @@ footer .mono b { color: var(--paper); }
           </fieldset>
 
           <fieldset class="step" data-step="4" hidden>
-            <legend>Se a marca continuar como está, o que acontece em 2027?</legend>
-            <div class="field"><label class="mono" for="futuro">Sua resposta</label><textarea id="futuro" name="futuro" maxlength="400" placeholder="Pode ser uma linha"></textarea></div>
+            <legend>Seu nome e a sua marca.</legend>
+            <div class="field"><label class="mono" for="nome">Primeiro nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" maxlength="40"></div>
+            <div class="field"><label class="mono" for="link">Instagram ou site da marca</label><input type="text" id="link" name="link" maxlength="120" placeholder="@suamarca ou endereço do site" autocapitalize="none" autocorrect="off"></div>
+          </fieldset>
+
+          <fieldset class="step" data-step="5" hidden>
+            <legend>Em qual WhatsApp eu te chamo?</legend>
+            <div class="field"><label class="mono" for="whatsapp">WhatsApp com DDD</label><input type="tel" id="whatsapp" name="whatsapp" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 90000-0000" maxlength="16"></div>
             <label class="check"><input type="checkbox" id="consentimento" name="consentimento" value="sim"><span>Aceito que o Matheus me chame no WhatsApp, pelo <span class="js-phone">(11) 91448-5513</span>, pra falar sobre a minha marca.</span></label>
           </fieldset>
 
@@ -257,6 +265,7 @@ footer .mono b { color: var(--paper); }
             <button type="button" class="btn back" id="back" hidden>Voltar</button>
             <button type="submit" class="btn solid next" id="next">Continuar</button>
           </div>
+          <p class="note" id="note" hidden>De graça. Você sai quando quiser.</p>
         </form>
       </div>
 
@@ -289,6 +298,8 @@ footer .mono b { color: var(--paper); }
   var erro = document.getElementById('erro');
   var count = document.getElementById('count');
   var fill = document.getElementById('fill');
+  var note = document.getElementById('note');
+  var quiz = document.getElementById('quiz');
   var current = 0;
   var sending = false;
 
@@ -330,37 +341,45 @@ footer .mono b { color: var(--paper); }
     return String(el.value || '').trim();
   }
 
+  function choiceOf(i) { return steps[i].getAttribute('data-choice'); }
+
   function check(i) {
-    if (i === 0) {
+    var c = choiceOf(i);
+    if (c && !val(c)) return ['Toca em uma das opções.', null];
+    if (i === 4) {
       if (val('nome').length < 2) return ['Me diz o seu primeiro nome.', 'nome'];
-      var d = val('whatsapp').replace(/\D/g, '');
-      if (d.length < 10 || d.length > 11) return ['Confere o WhatsApp: DDD e número.', 'whatsapp'];
-    }
-    if (i === 1) {
-      if (val('vende').length < 3) return ['Conta em uma frase o que a marca vende.', 'vende'];
-      if (!val('segmento')) return ['Escolhe o segmento.', 'segmento'];
       if (val('link').length < 3) return ['Manda o Instagram ou o site da marca.', 'link'];
     }
-    if (i === 2 && !val('incomodo')) return ['Escolhe uma das três.', null];
-    if (i === 3 && !val('faturamento')) return ['Escolhe uma faixa.', null];
-    if (i === 4) {
-      if (val('futuro').length < 3) return ['Responde em uma linha. Vale o que vier.', 'futuro'];
+    if (i === 5) {
+      var d = val('whatsapp').replace(/\D/g, '');
+      if (d.length < 10 || d.length > 11) return ['Confere o WhatsApp: DDD e número.', 'whatsapp'];
       if (!val('consentimento')) return ['Marca a caixa pra eu poder te chamar.', 'consentimento'];
     }
     return null;
   }
 
-  function show(i, focus) {
+  // Nas telas de toque, o botão só aparece quando já existe uma resposta (voltando, ou pelo teclado).
+  function sync() {
+    var c = choiceOf(current);
+    next.hidden = !!c && !val(c);
+  }
+
+  function show(i, moved) {
     current = i;
+    var last = i === steps.length - 1;
     steps.forEach(function (s, n) { s.hidden = n !== i; });
     back.hidden = i === 0;
-    next.textContent = i === steps.length - 1 ? 'Entrar' : 'Continuar';
+    next.textContent = last ? 'Entrar no grupo' : 'Continuar';
+    note.hidden = !last;
     count.textContent = (i + 1) + ' de ' + steps.length;
     fill.style.width = ((i + 1) / steps.length * 100) + '%';
     erro.textContent = '';
-    if (focus) {
-      var first = steps[i].querySelector('input:not([type=radio]), select, textarea') || steps[i].querySelector('input');
+    sync();
+    if (moved) {
+      var first = steps[i].querySelector('input:not([type=radio]), select, textarea') || steps[i].querySelector('input:checked') || steps[i].querySelector('input');
       if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
+      var top = quiz.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.45) window.scrollTo(0, window.pageYOffset + top - 16);
     }
   }
 
@@ -378,7 +397,7 @@ footer .mono b { color: var(--paper); }
       if (CONFIG.supabaseUrl && CONFIG.supabaseKey) {
         var row = Object.assign({}, data, { consentimento: data.consentimento === 'sim' });
         jobs.push(quiet(fetch(CONFIG.supabaseUrl.replace(/\/$/, '') + '/rest/v1/' + CONFIG.supabaseTable, {
-          method: 'POST',
+          method: 'POST', keepalive: true,
           headers: { 'Content-Type': 'application/json', 'apikey': CONFIG.supabaseKey, 'Authorization': 'Bearer ' + CONFIG.supabaseKey, 'Prefer': 'return=minimal' },
           body: JSON.stringify(row)
         })));
@@ -387,8 +406,8 @@ footer .mono b { color: var(--paper); }
         jobs.push(quiet(fetch(CONFIG.endpoint, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(data).toString() })));
       }
     } catch (e) {}
-    // A pessoa não fica esperando: segue em até três segundos, tenha o envio terminado ou não.
-    return Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 3000); })]);
+    // A pessoa não fica esperando: segue em até dois segundos, e o envio continua por conta própria.
+    return Promise.race([Promise.all(jobs), new Promise(function (r) { setTimeout(r, 2000); })]);
   }
 
   function finish(data, result) {
@@ -399,9 +418,10 @@ footer .mono b { color: var(--paper); }
       label.textContent = 'Tudo certo';
       title.textContent = 'Você está dentro, ' + first + '.';
       if (CONFIG.groupLink) {
-        text.textContent = 'Entre no grupo e leia a mensagem fixada. Eu te chamo no privado pelo ' + CONFIG.phoneShown + '.';
-        btn.textContent = 'Entrar no grupo';
+        text.textContent = 'O WhatsApp vai abrir com o convite do grupo. Se não abrir, toque no botão. Lá dentro, leia a mensagem fixada. Eu te chamo no privado pelo ' + CONFIG.phoneShown + '.';
+        btn.textContent = 'Abrir o grupo';
         btn.href = CONFIG.groupLink;
+        setTimeout(function () { try { window.location.href = CONFIG.groupLink; } catch (e) {} }, 900);
       } else {
         text.textContent = 'Me manda um oi no WhatsApp que eu te coloco no grupo.';
         btn.textContent = 'Chamar no WhatsApp';
@@ -442,7 +462,7 @@ footer .mono b { color: var(--paper); }
     if (current < steps.length - 1) { show(current + 1, true); return; }
 
     var data = {};
-    ['nome', 'whatsapp', 'vende', 'segmento', 'link', 'incomodo', 'faturamento', 'futuro', 'consentimento'].forEach(function (k) { data[k] = val(k); });
+    ['nome', 'whatsapp', 'segmento', 'link', 'incomodo', 'desconto', 'faturamento', 'consentimento'].forEach(function (k) { data[k] = val(k); });
     var result = verdict(data);
     data.resultado = result;
     data.origem = origem();
@@ -454,9 +474,14 @@ footer .mono b { color: var(--paper); }
     send(data).then(function () { finish(data, result); }, function () { finish(data, result); });
   });
 
-  // Ao escolher uma opção, a mensagem de erro some.
+  // Tocar numa opção já leva para a próxima tela. Pelo teclado (detail 0) a pessoa escolhe e confirma no botão.
   Array.prototype.forEach.call(form.querySelectorAll('input[type=radio]'), function (r) {
-    r.addEventListener('change', function () { erro.textContent = ''; });
+    r.addEventListener('change', function () { erro.textContent = ''; sync(); });
+    r.addEventListener('click', function (ev) {
+      if (!ev.detail || sending) return;
+      var i = current;
+      setTimeout(function () { if (current === i && !check(i) && i < steps.length - 1) show(i + 1, true); }, 180);
+    });
   });
 
   show(0, false);
