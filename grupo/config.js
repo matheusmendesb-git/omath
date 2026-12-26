@@ -16,6 +16,6 @@ var CONFIG = {
   // Opcional: endereço de um webhook (Make, por exemplo) que também recebe as respostas.
   endpoint: "",
   // Opcional: ID do pixel da Meta. Vazio: nenhum pixel é carregado.
-  metaPixelId: "",
+  metaPixelId: "2576244832786902",
   instagram: "https://www.instagram.com/matheusmendesb1/"
 };
