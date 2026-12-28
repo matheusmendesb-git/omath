@@ -137,9 +137,10 @@ footer details p { margin-top: 6px; max-width: 640px; font-size: 14px; line-heig
           <legend>Qual o faturamento médio mensal da marca?</legend>
           <div class="choices">
             <label class="choice"><input type="radio" name="faturamento" value="Ainda não vende"><span>Ainda não vende</span></label>
-            <label class="choice"><input type="radio" name="faturamento" value="Até R$ 20 mil"><span>Até R$ 20 mil</span></label>
-            <label class="choice"><input type="radio" name="faturamento" value="De R$ 20 mil a R$ 100 mil"><span>De R$ 20 mil a R$ 100 mil</span></label>
-            <label class="choice"><input type="radio" name="faturamento" value="Acima de R$ 100 mil"><span>Acima de R$ 100 mil</span></label>
+            <label class="choice"><input type="radio" name="faturamento" value="Até R$ 30 mil"><span>Até R$ 30 mil</span></label>
+            <label class="choice"><input type="radio" name="faturamento" value="De R$ 30 mil a R$ 100 mil"><span>De R$ 30 mil a R$ 100 mil</span></label>
+            <label class="choice"><input type="radio" name="faturamento" value="De R$ 100 mil a R$ 300 mil"><span>De R$ 100 mil a R$ 300 mil</span></label>
+            <label class="choice"><input type="radio" name="faturamento" value="Acima de R$ 300 mil"><span>Acima de R$ 300 mil</span></label>
           </div>
         </fieldset>
 
@@ -277,7 +278,7 @@ footer details p { margin-top: 6px; max-width: 640px; font-size: 14px; line-heig
 
   function verdict(d) {
     if (d.segmento === 'Suplementos e nutrição esportiva') return 'suplementacao';
-    if (d.faturamento === 'Ainda não vende' || d.faturamento === 'Até R$ 20 mil') return 'corte';
+    if (d.faturamento === 'Ainda não vende' || d.faturamento === 'Até R$ 30 mil') return 'corte';
     return 'dentro';
   }
 
