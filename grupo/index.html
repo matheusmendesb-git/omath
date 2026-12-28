@@ -13,75 +13,40 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;700&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --ink: #0a0a0a; --paper: #ffffff; --grey: #6b6b6b; --grey-dark: #a3a3a3; --soft: #3d3d3d; --line: #d9d9d9;
+  --ink: #0a0a0a; --paper: #ffffff; --grey-dark: #a3a3a3;
   --sans: 'Inter Tight', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --mono: 'JetBrains Mono', ui-monospace, 'SF Mono', Menlo, Consolas, monospace;
 }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
-body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--sans); font-size: 18px; line-height: 1.45; }
-h1, h2, h3, p, ul, ol, fieldset, legend { margin: 0; padding: 0; }
-ul, ol { list-style: none; }
+html { -webkit-text-size-adjust: 100%; background: var(--ink); }
+body { margin: 0; min-height: 100vh; min-height: 100dvh; display: flex; flex-direction: column; background: var(--ink); color: var(--paper); font-family: var(--sans); font-size: 18px; line-height: 1.45; }
+h1, h2, p, fieldset, legend { margin: 0; padding: 0; }
 fieldset { border: 0; min-width: 0; }
 b, strong { font-weight: 700; }
 a { color: inherit; }
 .wrap { max-width: 640px; margin: 0 auto; padding: 0 24px; }
 .mono { font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
 
-.topbar { background: var(--ink); color: var(--grey-dark); text-align: center; padding: 12px 16px; border-bottom: 1px solid #2b2b2b; }
-
-.hero { background: var(--ink); color: var(--paper); }
-.hero .wrap { position: relative; padding-top: 330px; padding-bottom: 44px; overflow: hidden; }
-.hero img { position: absolute; top: 0; left: 0; width: 100%; height: 440px; object-fit: cover; object-position: 50% 10%; }
-.hero .shade { position: absolute; top: 0; left: 0; width: 100%; height: 442px; background: linear-gradient(180deg, rgba(10,10,10,0.3) 0, rgba(10,10,10,0) 80px, rgba(10,10,10,0) 230px, rgba(10,10,10,0.85) 350px, #0a0a0a 440px); }
-.hero .inner { position: relative; }
-.hero h1 { margin-top: 14px; font-size: clamp(44px, 12vw, 64px); line-height: 0.98; letter-spacing: -0.04em; font-weight: 400; text-wrap: balance; }
-.hero .lead { margin-top: 20px; font-size: 20px; line-height: 1.35; color: #e5e5e5; max-width: 30em; }
-.nots { margin-top: 26px; border-bottom: 1px solid rgba(255,255,255,0.3); }
-.nots li { display: flex; align-items: center; gap: 14px; padding: 12px 0; border-top: 1px solid rgba(255,255,255,0.3); font-size: 19px; }
-.nots svg { flex: none; }
-.who { margin-top: 20px; color: var(--grey-dark); }
-.who b { color: var(--paper); }
+/* A página é só o formulário: uma pergunta por tela, do começo ao fim. */
+main { flex: 1; padding: clamp(22px, 6vh, 72px) 0 40px; }
+.brand { color: var(--grey-dark); font-weight: 400; line-height: 1.45; }
+.label { color: var(--grey-dark); }
 
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 60px; padding: 0 30px; border: 3px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 700 18px/1 var(--sans); text-decoration: none; cursor: pointer; }
 .btn.solid { background: var(--paper); color: var(--ink); border-color: var(--paper); }
 .btn.wide { width: 100%; }
-.btn:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible, .choice input:focus-visible + span { outline: 3px solid #7aa7ff; outline-offset: 3px; }
-.hero .btn { margin-top: 30px; }
+.btn:focus-visible, input:focus-visible, .choice input:focus-visible + span { outline: 3px solid #7aa7ff; outline-offset: 3px; }
 
-section { padding: 60px 0; border-top: 3px solid var(--ink); }
-section h2 { margin-top: 12px; font-size: 36px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
-.label { color: var(--grey); }
-.card { margin-top: 26px; border: 3px solid var(--ink); border-radius: 18px; padding: 26px 24px; display: flex; flex-direction: column; gap: 16px; }
-.card p { font-size: 19px; }
-.rows { margin-top: 26px; border-bottom: 3px solid var(--ink); }
-.rows li { display: flex; gap: 18px; padding: 20px 0; border-top: 3px solid var(--ink); }
-.rows .n { flex: none; width: 28px; font-family: var(--mono); font-size: 14px; color: var(--grey); padding-top: 5px; }
-.rows .n.x { font-size: 18px; font-weight: 700; color: var(--ink); padding-top: 2px; }
-.rows h3 { font-size: 21px; line-height: 1.2; font-weight: 700; }
-.rows p { margin-top: 6px; color: var(--soft); }
-.quote { margin-top: 32px; font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; }
-
-.dark { background: var(--ink); color: var(--paper); border-top: 0; }
-.dark .label { color: var(--grey-dark); }
-.notice { border: 3px solid var(--paper); border-radius: 18px; padding: 26px 24px; }
-.notice h2 { font-size: 28px; }
-.notice p { margin-top: 12px; color: #e5e5e5; }
-
-#entrar { padding-top: 12px; padding-bottom: 72px; }
-#entrar h2 { font-size: 40px; }
-.sub { margin-top: 10px; color: var(--grey-dark); }
-.progress { margin-top: 34px; display: flex; align-items: center; gap: 16px; color: var(--grey-dark); }
+.progress { margin-top: 16px; display: flex; align-items: center; gap: 16px; color: var(--grey-dark); }
 .bar { flex: 1; height: 3px; background: #3d3d3d; }
-.bar i { display: block; height: 100%; width: 20%; background: var(--paper); transition: width 0.25s ease; }
-.step { margin-top: 26px; }
-.step legend, .step .q { font-size: 26px; line-height: 1.15; letter-spacing: -0.02em; font-weight: 700; }
+.bar i { display: block; height: 100%; width: 16.6%; background: var(--paper); transition: width 0.25s ease; }
+.step { margin-top: clamp(30px, 6vh, 60px); }
+.step legend { font-size: clamp(27px, 7.4vw, 34px); line-height: 1.12; letter-spacing: -0.025em; font-weight: 700; text-wrap: balance; }
 .field { margin-top: 20px; display: flex; flex-direction: column; gap: 8px; }
 .field label { color: var(--grey-dark); }
-input[type=text], input[type=tel], select, textarea { width: 100%; min-height: 58px; padding: 14px 16px; border: 2px solid var(--paper); border-radius: 12px; background: var(--paper); color: var(--ink); font: 400 18px/1.3 var(--sans); }
-textarea { min-height: 120px; resize: vertical; }
-.choices { margin-top: 20px; display: flex; flex-direction: column; gap: 12px; }
+input[type=text], input[type=tel] { width: 100%; min-height: 58px; padding: 14px 16px; border: 2px solid var(--paper); border-radius: 12px; background: var(--paper); color: var(--ink); font: 400 18px/1.3 var(--sans); }
+.choices { margin-top: 22px; display: flex; flex-direction: column; gap: 12px; }
 .choice { position: relative; display: block; cursor: pointer; }
 .choice input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
 .choice span { display: flex; align-items: center; min-height: 60px; padding: 14px 18px; border: 2px solid rgba(255,255,255,0.45); border-radius: 12px; font-size: 18px; line-height: 1.25; }
@@ -97,187 +62,116 @@ textarea { min-height: 120px; resize: vertical; }
 .nav .back { flex: none; border-color: rgba(255,255,255,0.45); font-weight: 400; }
 .nav .next { flex: 1; }
 .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-.result h2 { font-size: 40px; }
+
+.result { margin-top: clamp(30px, 6vh, 60px); }
+.result h2 { margin-top: 12px; font-size: 40px; line-height: 1.02; letter-spacing: -0.035em; font-weight: 700; text-wrap: balance; }
+.result h2:focus { outline: none; }
 .result p { margin-top: 16px; font-size: 20px; line-height: 1.35; color: #e5e5e5; }
+.result .label { margin-top: 0; font-size: 12px; line-height: 1.45; color: var(--grey-dark); }
 .result .btn { margin-top: 28px; }
 .result .small { font-size: 16px; color: var(--grey-dark); }
 
-footer { background: var(--ink); color: var(--grey-dark); padding: 4px 0 28px; }
+footer { color: var(--grey-dark); padding: 4px 0 24px; }
 footer summary { display: inline-block; padding: 10px 0; font-size: 13px; cursor: pointer; list-style: none; text-decoration: underline; text-underline-offset: 3px; }
 footer summary::-webkit-details-marker { display: none; }
 footer details p { margin-top: 6px; max-width: 640px; font-size: 14px; line-height: 1.45; }
 
-@media (min-width: 700px) {
-  .hero .wrap { padding-top: 470px; }
-  .hero img { height: 600px; }
-  .hero .shade { height: 602px; background: linear-gradient(180deg, rgba(10,10,10,0.3) 0, rgba(10,10,10,0) 100px, rgba(10,10,10,0) 340px, rgba(10,10,10,0.85) 490px, #0a0a0a 600px); }
-  section h2 { font-size: 42px; }
-}
+@keyframes entra { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.step:not([hidden]), .result:not([hidden]) { animation: entra 0.28s ease both; }
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
   .bar i { transition: none; }
+  .step:not([hidden]), .result:not([hidden]) { animation: none; }
 }
 </style>
 </head>
 <body>
 
-<p class="topbar mono">Pra quem tem marca boa e ainda disputa preço</p>
-
-<header class="hero">
+<main>
   <div class="wrap">
-    <img src="matheus.jpg" alt="Matheus Mendes de braços cruzados, de óculos e camiseta preta" width="880" height="1100">
-    <div class="shade"></div>
-    <div class="inner">
-      <p class="mono">Grupo fechado · Código de Marca</p>
-      <h1>Marca com código <b>não disputa preço.</b></h1>
-      <p class="lead">Num grupo fechado de WhatsApp, eu mostro por dentro como se constrói o código de uma marca: o que ela defende, como fala, como aparece e como atende.</p>
-      <ul class="nots">
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>Sem trocar de logo.</li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>Sem refazer o site.</li>
-        <li><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>Sem projeto de seis meses.</li>
-      </ul>
-      <p class="who mono"><b>Matheus Mendes</b> · diretor de marca · 10 anos · +20 projetos de branding</p>
-      <a class="btn solid wide" href="#entrar">Quero entrar</a>
+    <h1 class="mono brand">Grupo fechado · Código de Marca</h1>
+
+    <div id="quiz">
+      <div class="progress">
+        <span class="mono" id="count">1 de 6</span>
+        <div class="bar" aria-hidden="true"><i id="fill"></i></div>
+      </div>
+
+      <form id="form" novalidate>
+        <p class="hp"><label>Não preencha: <input type="text" name="empresa" tabindex="-1" autocomplete="off"></label></p>
+
+        <fieldset class="step" data-step="0" data-choice="segmento">
+          <legend>Sua marca é de quê?</legend>
+          <div class="choices grid">
+            <label class="choice"><input type="radio" name="segmento" value="Alimentos e bebidas"><span>Alimentos e bebidas</span></label>
+            <label class="choice"><input type="radio" name="segmento" value="Moda e acessórios"><span>Moda e acessórios</span></label>
+            <label class="choice"><input type="radio" name="segmento" value="Beleza e bem-estar"><span>Beleza e bem-estar</span></label>
+            <label class="choice"><input type="radio" name="segmento" value="Saúde e clínicas"><span>Saúde e clínicas</span></label>
+            <label class="choice"><input type="radio" name="segmento" value="Casa e decoração"><span>Casa e decoração</span></label>
+            <label class="choice"><input type="radio" name="segmento" value="Serviços e consultoria"><span>Serviços e consultoria</span></label>
+            <label class="choice"><input type="radio" name="segmento" value="Educação"><span>Educação</span></label>
+            <label class="choice"><input type="radio" name="segmento" value="Tecnologia"><span>Tecnologia</span></label>
+            <label class="choice"><input type="radio" name="segmento" value="Suplementos e nutrição esportiva"><span>Suplementos</span></label>
+            <label class="choice"><input type="radio" name="segmento" value="Outro"><span>Outro</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="1" data-choice="incomodo" hidden>
+          <legend>O que mais te incomoda hoje?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="incomodo" value="Parecer igual aos concorrentes"><span>Parecer igual aos concorrentes</span></label>
+            <label class="choice"><input type="radio" name="incomodo" value="O cliente comparar por preço"><span>O cliente comparar por preço</span></label>
+            <label class="choice"><input type="radio" name="incomodo" value="O visual não acompanhar a qualidade"><span>O visual não acompanhar a qualidade</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="2" data-choice="desconto" hidden>
+          <legend>Quando pedem desconto, você…</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="desconto" value="Dou, pra não perder a venda"><span>Dou, pra não perder a venda</span></label>
+            <label class="choice"><input type="radio" name="desconto" value="Seguro o preço e às vezes perco"><span>Seguro o preço e às vezes perco</span></label>
+            <label class="choice"><input type="radio" name="desconto" value="Quase ninguém pede"><span>Quase ninguém pede</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="3" data-choice="faturamento" hidden>
+          <legend>Qual o faturamento médio mensal da marca?</legend>
+          <div class="choices">
+            <label class="choice"><input type="radio" name="faturamento" value="Ainda não vende"><span>Ainda não vende</span></label>
+            <label class="choice"><input type="radio" name="faturamento" value="Até R$ 20 mil"><span>Até R$ 20 mil</span></label>
+            <label class="choice"><input type="radio" name="faturamento" value="De R$ 20 mil a R$ 100 mil"><span>De R$ 20 mil a R$ 100 mil</span></label>
+            <label class="choice"><input type="radio" name="faturamento" value="Acima de R$ 100 mil"><span>Acima de R$ 100 mil</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset class="step" data-step="4" hidden>
+          <legend>Seu nome e a sua marca.</legend>
+          <div class="field"><label class="mono" for="nome">Primeiro nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" maxlength="40"></div>
+          <div class="field"><label class="mono" for="link">Instagram ou site da marca</label><input type="text" id="link" name="link" maxlength="120" placeholder="@suamarca ou endereço do site" autocapitalize="none" autocorrect="off"></div>
+        </fieldset>
+
+        <fieldset class="step" data-step="5" hidden>
+          <legend>Em qual WhatsApp eu te chamo?</legend>
+          <div class="field"><label class="mono" for="whatsapp">WhatsApp com DDD</label><input type="tel" id="whatsapp" name="whatsapp" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 90000-0000" maxlength="16"></div>
+          <label class="check"><input type="checkbox" id="consentimento" name="consentimento" value="sim"><span>Aceito que o Matheus me chame no WhatsApp pra falar sobre a minha marca.</span></label>
+        </fieldset>
+
+        <p class="erro" id="erro" role="alert"></p>
+        <div class="nav">
+          <button type="button" class="btn back" id="back" hidden>Voltar</button>
+          <button type="submit" class="btn solid next" id="next">Continuar</button>
+        </div>
+        <p class="note" id="note" hidden>De graça. Você sai quando quiser.</p>
+      </form>
+    </div>
+
+    <div class="result" id="result" hidden>
+      <p class="mono label" id="r-label"></p>
+      <h2 id="r-title" tabindex="-1"></h2>
+      <p id="r-text"></p>
+      <a class="btn solid wide" id="r-btn" href="#" rel="noopener"></a>
+      <p class="small" id="r-small"></p>
     </div>
   </div>
-</header>
-
-<main>
-  <section>
-    <div class="wrap">
-      <p class="mono label">Leia antes de entrar</p>
-      <h2>Como funciona</h2>
-      <div class="card">
-        <p><b>Só eu escrevo no grupo.</b> Você lê quando quiser.</p>
-        <p><b>Uma nota por semana.</b> Curta, prática, sobre marca, preço e experiência.</p>
-        <p><b>Eu te chamo no privado uma vez</b>, pra entender a sua marca. Se não for o momento, é só dizer.</p>
-      </div>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="mono label">Antes de entrar</p>
-      <h2>O que isso não é</h2>
-      <ul class="rows">
-        <li><span class="n x" aria-hidden="true">✕</span><div><h3>Não é grupo de networking.</h3><p>Ninguém vende nada pra ninguém ali dentro.</p></div></li>
-        <li><span class="n x" aria-hidden="true">✕</span><div><h3>Não é curso.</h3><p>Eu não ensino design. Mostro decisão de marca.</p></div></li>
-        <li><span class="n x" aria-hidden="true">✕</span><div><h3>Não é lista de promoção.</h3><p>Sem contagem regressiva e sem últimas vagas inventadas.</p></div></li>
-      </ul>
-      <p class="quote">Quem é igual é comparado. <b>Quem tem código é escolhido.</b></p>
-    </div>
-  </section>
-
-  <section>
-    <div class="wrap">
-      <p class="mono label">Lá dentro</p>
-      <h2>O que você vai ver</h2>
-      <ol class="rows">
-        <li><span class="n">01</span><div><h3>Testes pra fazer na hora.</h3><p>O teste sem logo e outros, pra aplicar na sua marca em dez segundos.</p></div></li>
-        <li><span class="n">02</span><div><h3>Um Código construído do zero.</h3><p>Uma marca fictícia, semana a semana: estratégia, fala, visual e experiência.</p></div></li>
-        <li><span class="n">03</span><div><h3>Notas de 2027.</h3><p>Preço, margem e desconto num ano apertado, e o que a marca tem a ver com isso.</p></div></li>
-        <li><span class="n">04</span><div><h3>Vaga aberta, o grupo sabe primeiro.</h3><p>Eu construo 5 Códigos por mês. Quando abre vaga, aviso lá.</p></div></li>
-      </ol>
-    </div>
-  </section>
-
-  <section class="dark">
-    <div class="wrap">
-      <div class="notice">
-        <p class="mono label">Aviso de segurança</p>
-        <h2>Só eu te chamo no privado.</h2>
-        <p>Eu me apresento e cito o que você respondeu aqui. Se alguém falar em meu nome sem isso, bloqueie.</p>
-      </div>
-    </div>
-  </section>
-
-  <section class="dark" id="entrar">
-    <div class="wrap">
-      <div id="quiz">
-        <h2>Antes de entrar, quatro perguntas.</h2>
-        <p class="sub">É só tocar. Leva um minuto.</p>
-        <div class="progress">
-          <span class="mono" id="count">1 de 6</span>
-          <div class="bar" aria-hidden="true"><i id="fill"></i></div>
-        </div>
-
-        <form id="form" novalidate>
-          <p class="hp"><label>Não preencha: <input type="text" name="empresa" tabindex="-1" autocomplete="off"></label></p>
-
-          <fieldset class="step" data-step="0" data-choice="segmento">
-            <legend>Sua marca é de quê?</legend>
-            <div class="choices grid">
-              <label class="choice"><input type="radio" name="segmento" value="Alimentos e bebidas"><span>Alimentos e bebidas</span></label>
-              <label class="choice"><input type="radio" name="segmento" value="Moda e acessórios"><span>Moda e acessórios</span></label>
-              <label class="choice"><input type="radio" name="segmento" value="Beleza e bem-estar"><span>Beleza e bem-estar</span></label>
-              <label class="choice"><input type="radio" name="segmento" value="Saúde e clínicas"><span>Saúde e clínicas</span></label>
-              <label class="choice"><input type="radio" name="segmento" value="Casa e decoração"><span>Casa e decoração</span></label>
-              <label class="choice"><input type="radio" name="segmento" value="Serviços e consultoria"><span>Serviços e consultoria</span></label>
-              <label class="choice"><input type="radio" name="segmento" value="Educação"><span>Educação</span></label>
-              <label class="choice"><input type="radio" name="segmento" value="Tecnologia"><span>Tecnologia</span></label>
-              <label class="choice"><input type="radio" name="segmento" value="Suplementos e nutrição esportiva"><span>Suplementos</span></label>
-              <label class="choice"><input type="radio" name="segmento" value="Outro"><span>Outro</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="step" data-step="1" data-choice="incomodo" hidden>
-            <legend>O que mais te incomoda hoje?</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="incomodo" value="Parecer igual aos concorrentes"><span>Parecer igual aos concorrentes</span></label>
-              <label class="choice"><input type="radio" name="incomodo" value="O cliente comparar por preço"><span>O cliente comparar por preço</span></label>
-              <label class="choice"><input type="radio" name="incomodo" value="O visual não acompanhar a qualidade"><span>O visual não acompanhar a qualidade</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="step" data-step="2" data-choice="desconto" hidden>
-            <legend>Quando pedem desconto, você…</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="desconto" value="Dou, pra não perder a venda"><span>Dou, pra não perder a venda</span></label>
-              <label class="choice"><input type="radio" name="desconto" value="Seguro o preço e às vezes perco"><span>Seguro o preço e às vezes perco</span></label>
-              <label class="choice"><input type="radio" name="desconto" value="Quase ninguém pede"><span>Quase ninguém pede</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="step" data-step="3" data-choice="faturamento" hidden>
-            <legend>Qual o faturamento médio mensal da marca?</legend>
-            <div class="choices">
-              <label class="choice"><input type="radio" name="faturamento" value="Ainda não vende"><span>Ainda não vende</span></label>
-              <label class="choice"><input type="radio" name="faturamento" value="Até R$ 20 mil"><span>Até R$ 20 mil</span></label>
-              <label class="choice"><input type="radio" name="faturamento" value="De R$ 20 mil a R$ 100 mil"><span>De R$ 20 mil a R$ 100 mil</span></label>
-              <label class="choice"><input type="radio" name="faturamento" value="Acima de R$ 100 mil"><span>Acima de R$ 100 mil</span></label>
-            </div>
-          </fieldset>
-
-          <fieldset class="step" data-step="4" hidden>
-            <legend>Seu nome e a sua marca.</legend>
-            <div class="field"><label class="mono" for="nome">Primeiro nome</label><input type="text" id="nome" name="nome" autocomplete="given-name" maxlength="40"></div>
-            <div class="field"><label class="mono" for="link">Instagram ou site da marca</label><input type="text" id="link" name="link" maxlength="120" placeholder="@suamarca ou endereço do site" autocapitalize="none" autocorrect="off"></div>
-          </fieldset>
-
-          <fieldset class="step" data-step="5" hidden>
-            <legend>Em qual WhatsApp eu te chamo?</legend>
-            <div class="field"><label class="mono" for="whatsapp">WhatsApp com DDD</label><input type="tel" id="whatsapp" name="whatsapp" inputmode="numeric" autocomplete="tel-national" placeholder="(11) 90000-0000" maxlength="16"></div>
-            <label class="check"><input type="checkbox" id="consentimento" name="consentimento" value="sim"><span>Aceito que o Matheus me chame no WhatsApp pra falar sobre a minha marca.</span></label>
-          </fieldset>
-
-          <p class="erro" id="erro" role="alert"></p>
-          <div class="nav">
-            <button type="button" class="btn back" id="back" hidden>Voltar</button>
-            <button type="submit" class="btn solid next" id="next">Continuar</button>
-          </div>
-          <p class="note" id="note" hidden>De graça. Você sai quando quiser.</p>
-        </form>
-      </div>
-
-      <div class="result" id="result" hidden>
-        <p class="mono label" id="r-label"></p>
-        <h2 id="r-title" tabindex="-1"></h2>
-        <p id="r-text"></p>
-        <a class="btn solid wide" id="r-btn" href="#" rel="noopener"></a>
-        <p class="small" id="r-small"></p>
-      </div>
-    </div>
-  </section>
 </main>
 
 <footer>
@@ -300,7 +194,6 @@ footer details p { margin-top: 6px; max-width: 640px; font-size: 14px; line-heig
   var count = document.getElementById('count');
   var fill = document.getElementById('fill');
   var note = document.getElementById('note');
-  var quiz = document.getElementById('quiz');
   var current = 0;
   var sending = false;
 
@@ -375,10 +268,10 @@ footer details p { margin-top: 6px; max-width: 640px; font-size: 14px; line-heig
     erro.textContent = '';
     sync();
     if (moved) {
-      var first = steps[i].querySelector('input:not([type=radio]), select, textarea') || steps[i].querySelector('input:checked') || steps[i].querySelector('input');
+      var first = steps[i].querySelector('input:not([type=radio])') || steps[i].querySelector('input:checked') || steps[i].querySelector('input');
       if (first) { try { first.focus({ preventScroll: true }); } catch (e) { first.focus(); } }
-      var top = quiz.getBoundingClientRect().top;
-      if (top < 0 || top > window.innerHeight * 0.45) window.scrollTo(0, window.pageYOffset + top - 16);
+      // Cada pergunta começa no alto da tela.
+      if (window.pageYOffset > 0) window.scrollTo(0, 0);
     }
   }
 
@@ -448,8 +341,11 @@ footer details p { margin-top: 6px; max-width: 640px; font-size: 14px; line-heig
     var box = document.getElementById('result');
     box.hidden = false;
     try { title.focus({ preventScroll: true }); } catch (e) {}
-    box.scrollIntoView({ block: 'start' });
+    window.scrollTo(0, 0);
   }
+
+  // O aviso de erro some assim que a pessoa volta a escrever ou marcar.
+  form.addEventListener('input', function () { erro.textContent = ''; });
 
   back.addEventListener('click', function () { if (current > 0 && !sending) show(current - 1, true); });
 
