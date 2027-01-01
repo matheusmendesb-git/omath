@@ -33,21 +33,21 @@ p{margin:0;max-width:62ch;text-wrap:pretty}
 <body>
 
 <style>
-.hero{padding-block:0 clamp(48px,7vw,88px)}
+.hero{padding-block:clamp(0px,3vw,40px) clamp(48px,7vw,88px)}
 .hero .in{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(24px,5vw,72px);align-items:center}
-.hero img{width:100%;max-width:400px;margin-inline:auto}
+.hero img{width:100%;max-width:520px;margin-inline:auto}
 .hero .t{padding-top:clamp(28px,6vw,72px);display:grid;gap:22px;justify-items:start}
 .hero .t>p:first-of-type{font-size:19px;color:#dedede}
-@media(max-width:760px){.hero .in{grid-template-columns:1fr;gap:0}.hero .a{order:-1}.hero img{max-width:210px}.hero .t{padding-top:26px;gap:18px}.hero .cta{width:100%}.hero .t>p:first-of-type{font-size:17px}}
+@media(max-width:760px){.hero .in{grid-template-columns:1fr;gap:0}.hero .a{order:-1}.hero img{max-width:310px;margin-top:20px}.hero .t{padding-top:26px;gap:18px}.hero .cta{width:100%}.hero .t>p:first-of-type{font-size:17px}}
 </style>
 <header class="b k hero"><div class="in">
   <div class="t">
     <h1>O cliente disse <span class="nb">“tá caro”.</span> <b>E agora?</b></h1>
     <p>Um livro prático para quem já vende e cansou de baixar o preço. Você faz a sua conta, mostra a sua diferença e sabe o que responder.</p>
-    <a class="cta" data-buy href="https://payfast.greenn.com.br/219144?ch_id=147034">Quero o livro por R$ 97</a>
+    <a class="cta" data-buy href="https://payfast.greenn.com.br/219144/offer/hTICir?ch_id=147034">Quero o livro por R$&nbsp;37,90</a>
     <p class="s">PDF no formato do celular. Acesso imediato, pagamento único e garantia de 7 dias.</p>
   </div>
-  <div class="a"><img src="capa-livro.webp" width="820" height="1464" alt="Capa do livro Caro é dar desconto, em forma de etiqueta de preço"></div>
+  <div class="a"><img src="mockup-livro.webp" width="940" height="1126" fetchpriority="high" alt="Livro Caro é dar desconto ao lado de um celular aberto numa página do livro"></div>
 </div></header>
 
 <main>
@@ -130,14 +130,14 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--k);backgrou
 <style>
 .bonus{background:#ededed}
 .bonus .in{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(28px,6vw,80px);align-items:center}
-.bonus img{max-width:300px;width:100%}
+.bonus img{max-width:400px;width:100%;margin-inline:auto}
 .bonus .tx{display:grid;gap:20px}
 .chat{display:grid;gap:10px;max-width:520px}.chat p{padding:13px 17px;max-width:88%}
 .chat .c{background:#fff;border:2px solid var(--k);justify-self:start}.chat .v{background:var(--k);color:#fff;justify-self:end}
-@media(max-width:760px){.bonus .in{grid-template-columns:1fr}.bonus img{max-width:190px}}
+@media(max-width:760px){.bonus .in{grid-template-columns:1fr}.bonus img{max-width:270px}}
 </style>
 <section class="b bonus"><div class="in">
-  <img src="capa-bonus.webp" width="560" height="996" loading="lazy" alt="Capa do bônus Respostas prontas">
+  <img src="mockup-bonus.webp" width="760" height="1194" loading="lazy" alt="Bônus Respostas prontas em formato de livro">
   <div class="tx">
     <h2>Junto vem o bônus <b>Respostas prontas.</b></h2>
     <p>São 37 situações de venda no WhatsApp, com mensagens para copiar, adaptar e enviar. Uma delas:</p>
@@ -175,19 +175,21 @@ input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--k);backgrou
 
 <style>
 .preco .in{display:grid;justify-items:center;text-align:center;gap:22px}
+.preco figure{margin:0 0 14px;display:grid;justify-items:center;gap:10px}.preco figure img{width:min(760px,100%)}
 .tag{width:min(440px,100%);background:var(--k);color:#fff;clip-path:polygon(24% 0,76% 0,100% 90px,100% 100%,0 100%,0 90px);padding:38px 26px 34px;display:grid;justify-items:center;gap:16px}
 .tag::before{content:"";width:24px;height:24px;border-radius:50%;background:#fff;margin-bottom:14px}
-.tag strong{font-weight:800;font-size:clamp(68px,17vw,104px);line-height:.95;letter-spacing:-.06em}
+.tag strong{font-weight:800;font-size:clamp(68px,17vw,104px);line-height:.95;letter-spacing:-.06em;display:flex;align-items:flex-start;gap:10px}.tag small{font-size:.3em;letter-spacing:0;line-height:1.5}
 .tag ul{list-style:none;margin:0;padding:0;width:100%;text-align:left}.tag li{border-top:1px solid #444;padding:11px 0}
 .tag .cta{width:100%}
 </style>
 <section class="b preco" id="comprar"><div class="in">
   <h2>O preço é um só. <b>E não tem desconto.</b></h2>
   <p>Seria estranho se tivesse.</p>
+  <figure><img src="mockup-kit.webp" width="1400" height="1048" loading="lazy" alt="Livro Caro é dar desconto, bônus Respostas prontas e um celular com uma página do livro"><figcaption class="s">Imagem ilustrativa. O livro e o bônus são digitais, em PDF.</figcaption></figure>
   <div class="tag">
-    <strong>R$ 97</strong><span>pagamento único</span>
+    <strong><small>R$</small>37,90</strong><span>pagamento único</span>
     <ul><li>Caro é dar desconto, 80 páginas em PDF</li><li>Bônus Respostas prontas, 47 páginas em PDF</li><li>Acesso imediato, no celular ou no computador</li><li>Garantia de 7 dias</li></ul>
-    <a class="cta" data-buy href="https://payfast.greenn.com.br/219144?ch_id=147034">Comprar o livro</a>
+    <a class="cta" data-buy href="https://payfast.greenn.com.br/219144/offer/hTICir?ch_id=147034">Comprar o livro</a>
   </div>
   <p class="s">Leia, teste e decida. Se não servir, peça o dinheiro de volta em até 7 dias.</p>
 </div></section>
@@ -218,7 +220,7 @@ footer{padding:36px max(5vw,20px) 110px;font-size:15px}footer .in{display:grid;g
   <p class="s">Pagamento processado pela Greenn. Material educativo, que não substitui a orientação do seu contador ou advogado.</p>
   <p class="s">Esta página usa o pixel da Meta para medir visitas e anúncios.</p>
 </div></footer>
-<div class="fix" id="fix"><a class="cta" data-buy href="https://payfast.greenn.com.br/219144?ch_id=147034">Quero o livro por R$ 97</a></div>
+<div class="fix" id="fix"><a class="cta" data-buy href="https://payfast.greenn.com.br/219144/offer/hTICir?ch_id=147034">Quero o livro por R$&nbsp;37,90</a></div>
 
 <script>
 {
